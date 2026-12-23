@@ -1,103 +1,20 @@
-.curriculum {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem;
-    background-color: #f9f9f9;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  }
-  
-  .curriculum-header {
-    text-align: center;
-    margin-bottom: 2rem;
-    border-bottom: 2px solid #fa4529;
-    padding-bottom: 1rem;
-  }
-  
-  .curriculum .heading {
-    color: #fa4529;
-    font-size: 2.5rem;
-    margin: 0;
-  }
-  
-  .skills-section,
-  .education-section {
-    margin-bottom: 2rem;
-  }
-  
-  .skills-section h2,
-  .education-section h2 {
-    color: #333;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 0.5rem;
-    margin-bottom: 1rem;
-  }
-  
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-  }
-  
-  .skill-category {
-    background-color: white;
-    padding: 1rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  }
-  
-  .skill-category h3 {
-    color: #fa4529;
-    margin-bottom: 0.5rem;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 0.3rem;
-  }
-  
-  .skill-category ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-  }
-  
-  .skill-category li {
-    padding: 0.3rem 0;
-    color: #555;
-  }
-  
-  .education-timeline {
-    display: flex;
-    gap: 1rem;
-  }
-  
-  .education-item {
-    flex: 1;
-    background-color: white;
-    padding: 1rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  }
-  
-  .education-item h3 {
-    color: #fa4529;
-    margin-bottom: 0.5rem;
-  }
-  
-  .education-item p {
-    margin: 0.3rem 0;
-    color: #666;
-  }
-  
-  .education-item time {
-    display: block;
-    color: #888;
-    font-style: italic;
-    margin-top: 0.5rem;
-  }
-  
-  @media (max-width: 768px) {
-    .skills-grid,
-    .education-timeline {
-      grid-template-columns: 1fr;
-      flex-direction: column;
-    }
-  }
+.cv section { display: grid; gap: 1.75rem; padding-block: 2.25rem; border-top: 2px solid var(--tinta); }
+.cv-item { display: grid; gap: 0.35rem 2rem; }
+.cv-item h3 { font-size: 1.125rem; }
+.cv-item .lista { margin-top: 0.75rem; max-width: 75ch; }
+@media (min-width: 720px) { .cv-item { grid-template-columns: 200px 1fr; } }
+
+@media print {
+  :root, :root:has(> head > meta) { color-scheme: light; }
+  @page { margin: 14mm; }
+  body { font-size: 10pt; line-height: 1.4; }
+  .header, .footer, .saltar, .boton { display: none !important; }
+  .solo-papel { display: block; margin-top: 0.5rem; }
+  .page { padding: 0; }
+  .heading { font-size: 22pt; }
+  .bajada { font-size: 11pt; margin-top: 0.3rem; }
+  .ficha-cabecera { margin-bottom: 1rem; }
+  .cv section { gap: 0.6rem; padding-block: 0.8rem; border-top-width: 1px; }
+  .cv-item { grid-template-columns: 120px 1fr; break-inside: avoid; }
+  .cv a { text-decoration: none; }
+}

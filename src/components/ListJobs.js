@@ -1,62 +1,21 @@
-import React, { useState } from 'react'
-import { job } from '../data/job'
+import React from 'react'
 import { Link } from 'react-router-dom'
-import './BriefcaseListJobs.css'
+import { Portada } from './Pantallas'
 
-export const ListJobs = ({limite = 10}) => {
-  const [filter, setFilter] = useState('Todos')
-  
-  const technologies = ['Todos', ...new Set(
-    job
-      .flatMap(j => j.lenguajes.split(', '))
-      .filter((tech, index, self) => self.indexOf(tech) === index)
-  )]
-  
-  const filteredJobs = filter === 'Todos' 
-    ? job 
-    : job.filter(j => j.lenguajes.includes(filter))
-  return (
-    <>
-    <div className='job-filters'>
-      {technologies.map(tech => (
-        <button 
-          key={tech}
-          className={`filter-btn ${filter === tech ? 'active' : ''}`}
-          onClick={() => setFilter(tech)}
-        >
-          {tech}
-        </button>
-      ))}
-    </div>
-
-    <section className='works-grid'>
-      {filteredJobs.slice(0, limite).map(job => (
-        <article key={job.id} className='work-item'>
-          <div className='work-image-container'>
-            <img 
-              src={`/images/${job.id}.png`} 
-              alt={job.nombre} 
-              className='work-image'
-            />
-            <div className='work-overlay'>
-              <Link 
-                to={`/proyecto/${job.id}`} 
-                className='view-project-btn'
-              >
-                Ver Proyecto
-              </Link>
-            </div>
-          </div>
-          <div className='work-details'>
-            <span className='work-category'>{job.categorias}</span>
-            <h2 className='work-title'>
-              <Link to={`/proyecto/${job.id}`}>{job.nombre}</Link>
-            </h2>
-            <h3 className='work-technologies'>{job.lenguajes}</h3>
-          </div>
-        </article>
-      ))}
-    </section>
-  </>
-  )
-}
+export const ListJobs = ({ proyectos, titulo: Titulo = 'h2', destacar }) => (
+    <ul className={`trabajos ${destacar ? 'trabajos-destacados' : ''}`}>
+        {proyectos.map(p => (
+            <li key={p.id} className='trabajo'>
+                <Portada proyecto={p} />
+                <div className='trabajo-texto'>
+                    <p className='dato'>{p.rubro} {p.estado && <span className='estado'>{p.estado}</span>}</p>
+                    <Titulo className='trabajo-nombre'>
+                        <Link to={`/proyecto/${p.id}`}>{p.nombre}</Link>
+                    </Titulo>
+                    <p>{p.descripcion}</p>
+                    <p className='dato'>{p.lenguajes.join(', ')}</p>
+                </div>
+            </li>
+        ))}
+    </ul>
+)

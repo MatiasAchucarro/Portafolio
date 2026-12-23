@@ -1,63 +1,64 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
+import { Printer } from 'lucide-react'
+import { conocimientos, contacto } from '../data/job'
 import './Curriculum.css'
-export const Curriculum = () => {
-  return (
-    <div className="page curriculum">
-      <header className="curriculum-header">
-        <h1 className="heading">Curriculum Vitae</h1>
-      </header>
 
-      <section className="skills-section">
-        <h2>Conocimientos Técnicos</h2>
-        <div className="skills-grid">
-          <article className="skill-category">
-            <h3>Frontend</h3>
-            <ul>
-              <li>HTML5</li>
-              <li>CSS3</li>
-              <li>JavaScript</li>
-              <li>Typescript</li>
-              <li>React</li>
-              <li>Cairo</li>
-            </ul>
-          </article>
-
-          <article className="skill-category">
-            <h3>Backend</h3>
-            <ul>
-              <li>C#</li>
-              <li>.NET</li>
-              <li>Entity Framework</li>
-            </ul>
-          </article>
-
-          <article className="skill-category">
-            <h3>Bases de Datos</h3>
-            <ul>
-              <li>SQL Server</li>
-            </ul>
-          </article>
+const Item = ({ titulo, lugar, fecha, children }) => (
+    <article className='cv-item'>
+        <p className='dato'>{fecha}</p>
+        <div>
+            <h3>{titulo}</h3>
+            {lugar && <p>{lugar}</p>}
+            {children}
         </div>
-      </section>
+    </article>
+)
 
-      <section className="education-section">
-        <h2>Educación</h2>
-        <div className="education-timeline">
-          <article className="education-item">
-            <h3>Educación Secundaria</h3>
-            <p>Escuela Técnica José Hernández N°7</p>
-            <p>Título: Técnico en Programación</p>
-            <time dateTime="2020">Completado</time>
-          </article>
+export const Curriculum = () => (
+    <div className='page cv'>
+        <header className='ficha-cabecera'>
+            <div>
+                <h1 className='heading'>Matias Achucarro</h1>
+                <p className='bajada'>Desarrollador full stack junior, técnico en programación y estudiante de la Tecnicatura Universitaria en Programación en la UTN. Buenos Aires, Argentina.</p>
+                <p className='solo-papel'>{contacto.email} | {contacto.linkedin} | {contacto.github}</p>
+            </div>
+            <button className='boton' onClick={() => window.print()}><Printer size={18} aria-hidden='true' /> Imprimir o guardar en PDF</button>
+        </header>
 
-          <article className="education-item">
-            <h3>Educación Superior</h3>
-            <p>Universidad de Buenos Aires</p>
-            <p>Carrera: Licenciatura en Ciencias de la Computación </p>
-            <time dateTime="2025">En Curso</time>
-          </article>
-        </div>
-      </section>
+        <section>
+            <h2>Experiencia</h2>
+            <Item titulo='Desarrollador web freelance' fecha='Dic. 2025 a hoy'>
+                <ul className='lista'>
+                    <li><Link to='/proyecto/tienda-infantil'>Tienda online de ropa infantil</Link>: catálogo con talles y colores, pedidos por WhatsApp y panel para precios, ofertas, stock y fotos.</li>
+                    <li><Link to='/proyecto/taller-autoelevadores'>Web para un taller de autoelevadores</Link>: turnos, cuentas de usuario, facturación y panel de administración.</li>
+                    <li><Link to='/proyecto/capacitacion-transito'>Simulador para capacitación en actas de tránsito</Link>: práctica desde el celular, tareas y corrección automática.</li>
+                </ul>
+            </Item>
+            <Item titulo='Colaborador de código abierto' lugar='OnlyDust, voluntario' fecha='Ago. a dic. 2024'>
+                <p>Correcciones de interfaz en Starknet Quest, aceptadas en el proyecto mediante un <a href='https://github.com/lfglabs-dev/starknet.quest/pull/824' target='_blank' rel='noopener noreferrer'>pull request</a>.</p>
+            </Item>
+        </section>
+
+        <section>
+            <h2>Educación</h2>
+            <Item titulo='Tecnicatura Universitaria en Programación' lugar='Universidad Tecnológica Nacional (UTN)' fecha='Jul. 2025 a hoy' />
+            <Item titulo='Técnico en Programación' lugar='E.E.S.T. N.º 7 José Hernández, Avellaneda' fecha='2015 a 2022' />
+        </section>
+
+        <section>
+            <h2>Conocimientos</h2>
+            {Object.entries(conocimientos).map(([grupo, lista]) => (
+                <div key={grupo} className='cv-item'>
+                    <h3>{grupo}</h3>
+                    <p>{lista.join(', ')}</p>
+                </div>
+            ))}
+        </section>
+
+        <section>
+            <h2>Idiomas</h2>
+            <p>Español nativo. Inglés básico.</p>
+        </section>
     </div>
-  )
-}
+)

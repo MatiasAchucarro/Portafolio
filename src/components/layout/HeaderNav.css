@@ -1,93 +1,33 @@
-.header {
-    background-color: white;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-  }
-  
-  .header-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-  }
-  
-  .logo {
-    display: flex;
-    align-items: center;
-  }
-  
-  .logo span {
-    font-size: 2rem;
-    color: #fa4529;
-    margin-right: 10px;
-  }
-  
-  .logo h3 {
-    margin: 0;
-    font-size: 1rem;
-  }
-  
-  .main-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 1.5rem;
-  }
-  
-  .main-nav a {
-    text-decoration: none;
-    color: #333;
-    text-transform: uppercase;
-    font-weight: 500;
-    position: relative;
-    transition: color 0.3s ease;
-  }
-  
-  .main-nav a::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -5px;
-    left: 0;
-    background-color: #fa4529;
-    transition: width 0.3s ease;
-  }
-  
-  .main-nav a:hover::after,
-  .main-nav a.active::after {
-    width: 100%;
-  }
-  
-  .menu-toggle {
-    display: none;
-  }
-  
-  @media (max-width: 768px) {
-    .menu-toggle {
-      display: block;
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-  
-    .main-nav {
-      display: none;
-    }
-  
-    .main-nav.open {
-      display: block;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      width: 100%;
-      background-color: white;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-  
-    .main-nav ul {
-      flex-direction: column;
-      padding: 1rem;
-    }
-  }
+.header { position: sticky; top: 0; z-index: 10; background: var(--fondo); border-bottom: 1px solid var(--linea); }
+.header-fila { display: flex; align-items: center; gap: 0.5rem; max-width: calc(var(--ancho) + 2 * var(--margen)); min-height: 72px; margin-inline: auto; padding-inline: var(--margen); }
+.marca { display: flex; align-items: center; min-height: 44px; margin-right: auto; font-size: 1.1875rem; font-weight: 800; font-stretch: 112%; text-decoration: none; }
+.nav { display: flex; gap: 0.25rem; }
+.nav a { display: flex; align-items: center; min-height: 44px; padding-inline: 0.9rem; font-weight: 550; text-decoration: none; }
+.nav a.active { color: var(--acento); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+.icono { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; }
+.icono span { display: grid; }
+.menu { display: none; }
+
+/* El botón muestra la acción posible según el tema que se está viendo */
+.icono .a-claro { display: none; }
+@media (prefers-color-scheme: dark) {
+  .icono .a-claro { display: grid; }
+  .icono .a-oscuro { display: none; }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .icono .a-claro,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .icono .a-oscuro { display: grid; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .icono .a-oscuro,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .icono .a-claro { display: none; }
+
+@media (hover: hover) {
+  .nav a:hover { color: var(--acento); }
+  .icono:hover { background: var(--superficie); }
+}
+
+@media (max-width: 760px) {
+  .marca { font-size: clamp(1rem, 4.6vw, 1.1875rem); white-space: nowrap; }
+  .menu { display: grid; margin-right: -10px; }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; padding: 0.5rem var(--margen) 1.25rem; background: var(--fondo); border-bottom: 1px solid var(--linea); }
+  .nav-abierto { display: flex; }
+  .nav a { min-height: 52px; padding: 0; font-size: 1.25rem; }
+}

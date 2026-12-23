@@ -1,62 +1,11 @@
-.contact-page {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 2rem;
-  }
-  
-  .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-  }
-  
-  .contact-card {
-    background-color: white;
-    border-radius: 12px;
-    padding: 2rem;
-    text-align: center;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease;
-  }
-  
-  .contact-card:hover {
-    transform: translateY(-10px);
-  }
-  
-  .contact-icon {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 1rem;
-  }
-  
-  .contact-card h2 {
-    color: #333;
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
-  }
-  
-  .contact-link {
-    display: inline-block;
-    background-color: #fa4529;
-    color: white;
-    padding: 0.5rem 1rem;
-    text-decoration: none;
-    border-radius: 25px;
-    transition: background-color 0.3s ease;
-  }
-  
-  .contact-link:hover {
-    background-color: #ff6347;
-  }
-  
-  @media (max-width: 768px) {
-    .contact-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-    }
-  }
+.correo { display: grid; justify-items: start; gap: 1.25rem; padding: clamp(1.5rem, 4vw, 3rem); border-radius: var(--radio); background: var(--superficie); }
+.correo h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.125rem; }
+.correo-direccion { max-width: 100%; font-size: clamp(1.25rem, 4vw, 2.5rem); font-weight: 750; line-height: 1.2; overflow-wrap: anywhere; text-decoration-color: var(--acento); }
+.correo [role='status'] { min-height: 1.6em; }
+.redes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin-top: 1rem; }
+.redes a { display: flex; align-items: center; gap: 1rem; height: 100%; padding: 1.4rem; border: 1px solid var(--borde-control); border-radius: var(--radio); text-decoration: none; transition: background-color 0.15s; }
+.redes a > :first-child { color: var(--acento); }
+.redes span { flex: 1; color: var(--tinta-suave); }
+.redes strong { display: block; color: var(--tinta); }
+.redes svg { flex: none; }
+@media (hover: hover) { .redes a:hover { background: var(--superficie); } }

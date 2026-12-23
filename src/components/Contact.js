@@ -1,63 +1,46 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MessageCircle } from 'lucide-react'
+import { contacto } from '../data/job'
 import './Contact.css'
-import { 
-  Mail, 
-  Linkedin, 
-  Github, 
-  MessageCircle 
-} from 'lucide-react'
+
+const redes = [
+    { Icono: MessageCircle, titulo: 'WhatsApp', texto: 'Mandame un mensaje', link: contacto.whatsapp },
+    { Icono: Linkedin, titulo: 'LinkedIn', texto: 'Mirá mi perfil profesional', link: contacto.linkedin },
+    { Icono: Github, titulo: 'GitHub', texto: 'Mirá mi código público', link: contacto.github }
+]
 
 export const Contact = () => {
-  const contactLinks = [
-    {
-      icon: <Mail color="#fa4529" size={40} />,
-      title: 'Email',
-      link: 'mailto:matiasacevedo248@gmail.com',
-      text: 'Enviar Correo'
-    },
-    {
-      icon: <Linkedin color="#0A66C2" size={40} />,
-      title: 'LinkedIn',
-      link: 'https://www.linkedin.com/in/matias-achucarro-a94235233/',
-      text: 'Perfil Profesional'
-    },
-    {
-      icon: <Github color="black" size={40} />,
-      title: 'Github',
-      link: 'https://github.com/MatiasAchucarro',
-      text: 'Repositorios'
-    },
-    {
-      icon: <MessageCircle color="#25D366" size={40} />,
-      title: 'WhatsApp',
-      link: 'https://wa.link/aceuch',
-      text: 'Enviar Mensaje'
-    }
-  ]
-  return (
-    <div className='page contact-page'>
-    <h1 className='heading'>Contáctame</h1>
-    
-    <section className='contact-grid'>
-      {contactLinks.map((contact, index) => (
-        <article key={index} className='contact-card'>
-          <div className='contact-icon'>
-            {contact.icon}
-          </div>
-          <h2>{contact.title}</h2>
-          <a 
-            href={contact.link} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className='contact-link'
-          >
-            {contact.text}
-          </a>
-        </article>
-      ))}
-    </section>
-  </div>
+    const [aviso, setAviso] = useState('')
 
+    const copiar = () => navigator.clipboard.writeText(contacto.email)
+        .then(() => setAviso('Correo copiado'))
+        .catch(() => setAviso('No se pudo copiar. Seleccioná el correo y copialo a mano.'))
 
-  )
+    return (
+        <div className='page'>
+            <h1 className='heading'>Hablemos</h1>
+            <p className='bajada'>Escribime por un puesto en tu equipo o para contarme qué necesita tu negocio.</p>
+
+            <section className='correo'>
+                <h2><Mail size={22} aria-hidden='true' /> Correo</h2>
+                <a className='correo-direccion' href={`mailto:${contacto.email}`}>{contacto.email.split('@')[0]}<wbr />@{contacto.email.split('@')[1]}</a>
+                <button className='boton' onClick={copiar}>
+                    {aviso === 'Correo copiado' ? <Check size={18} aria-hidden='true' /> : <Copy size={18} aria-hidden='true' />} Copiar correo
+                </button>
+                <p role='status'>{aviso}</p>
+            </section>
+
+            <ul className='redes'>
+                {redes.map(({ Icono, titulo, texto, link }) => (
+                    <li key={titulo}>
+                        <a href={link} target='_blank' rel='noopener noreferrer'>
+                            <Icono size={26} aria-hidden='true' />
+                            <span><strong>{titulo}</strong>{texto}</span>
+                            <ArrowUpRight size={20} aria-hidden='true' />
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    )
 }
