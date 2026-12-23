@@ -144,7 +144,7 @@ export const conocimientos = {
 }
 
 export const contacto = {
-    email: 'achucarroacevedo2002@gmail.com',
+    email: 'matiasacevedo248@gmail.com',
     linkedin: 'https://www.linkedin.com/in/matias-achucarro-a94235233/',
     github: 'https://github.com/MatiasAchucarro',
     whatsapp: 'https://wa.me/541132544969?text=Hola%20Matias%2C%20vi%20tu%20portafolio%20y%20quer%C3%ADa%20hacerte%20una%20consulta.'
