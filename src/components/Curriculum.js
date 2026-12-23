@@ -45,15 +45,15 @@ export const Curriculum = () => {
         <div className="education-timeline">
           <article className="education-item">
             <h3>Educación Secundaria</h3>
-            <p>Escuela Técnica José Hernández N°7</p>
+            <p>E.E.S.T. N.º 7 José Hernández</p>
             <p>Título: Técnico en Programación</p>
-            <time dateTime="2020">Completado</time>
+            <time dateTime="2022">Completado</time>
           </article>
 
           <article className="education-item">
             <h3>Educación Superior</h3>
-            <p>Universidad de Buenos Aires</p>
-            <p>Carrera: Licenciatura en Ciencias de la Computación </p>
+            <p>Universidad Tecnológica Nacional (UTN)</p>
+            <p>Carrera: Tecnicatura Universitaria en Programación</p>
             <time dateTime="2025">En Curso</time>
           </article>
         </div>
